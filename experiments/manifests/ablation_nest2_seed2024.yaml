@@ -1,0 +1,11 @@
+experiment_id: ablation_nest2_seed2024
+paper_mapping:
+  tables:
+  - 7
+config:
+  path: configs/experiments/ablation.yaml
+  sha256: '...'
+seed: 2024
+split_name: validation
+warning: VALIDATION split. Distinct from the IMA++ test-split numbers in Table IV.
+status: completed

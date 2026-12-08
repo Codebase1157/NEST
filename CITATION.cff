@@ -1,0 +1,34 @@
+cff-version: 1.2.0
+message: "If you use this software in your work, please cite the paper and the software release below."
+title: "NEST: Nested Evidence–Threshold Learning for Disentangling Annotator Style from Lesion Ambiguity in Skin Lesion Segmentation"
+abstract: >
+  NEST is a multi-annotator segmentation framework that models each dermatologist's
+  mask as a level set of a single shared lesion-evidence field φ, cut at that
+  annotator's personal threshold b_a, with a pixel-wise ambiguity field u
+  controlling the sharpness of the transition. Predicted masks are provably nested
+  across annotators and pixel-wise disagreement decomposes exactly into a style
+  term S and an ambiguity term A.
+authors:
+  - family-names: "Hidden"
+    given-names: "For Review"
+    affiliation: "Hidden for review"
+keywords:
+  - skin lesion segmentation
+  - inter-annotator variability
+  - item response theory
+  - aleatoric uncertainty
+  - attribute learning
+  - dermoscopy
+version: "0.1.0-rc1"
+date-released: "2026-12-08"
+license: Apache-2.0
+repository-code: "https://github.com/<org>/NEST"
+preferred-citation:
+  type: article
+  title: "NEST: Nested Evidence–Threshold Learning for Disentangling Annotator Style from Lesion Ambiguity in Skin Lesion Segmentation"
+  authors:
+    - family-names: "Hidden"
+      given-names: "For Review"
+  journal: "IEEE Transactions on Medical Imaging"
+  year: 2026
+  notes: "Under review"

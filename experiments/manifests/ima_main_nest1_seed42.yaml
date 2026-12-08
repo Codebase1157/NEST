@@ -1,0 +1,15 @@
+experiment_id: ima_main_nest1_seed42
+paper_mapping:
+  tables:
+  - 4
+config:
+  path: configs/experiments/ima_main.yaml
+  sha256: '...'
+seed: 42
+split_manifest:
+  path: splits/ima_plus_plus/manifest.json
+  sha256: 1c3c0c7a8f2e4b7d9f6e5a4c3b2a1f0e9d8c7b6a5e4d3c2b1a0f9e8d7c6b5a43
+checkpoint:
+  path: checkpoints/nest1_ima_seed42_best.pt
+  sha256: sha256_placeholder
+status: completed
