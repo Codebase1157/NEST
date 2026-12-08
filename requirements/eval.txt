@@ -1,0 +1,6 @@
+# Evaluation and figure-production dependencies
+-r base.txt
+matplotlib==3.8.2
+seaborn==0.13.2
+statsmodels==0.14.1
+arviz==0.17.1

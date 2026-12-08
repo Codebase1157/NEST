@@ -1,0 +1,35 @@
+name: nest
+channels:
+  - pytorch
+  - nvidia
+  - conda-forge
+dependencies:
+  - python=3.11
+  - pytorch=2.1.2
+  - torchvision=0.16.2
+  - pytorch-cuda=12.1       # drop and install cpuonly for CPU-only installs
+  - numpy=1.26.4
+  - scipy=1.11.4
+  - scikit-learn=1.3.2
+  - pandas=2.1.4
+  - pillow=10.2.0
+  - opencv=4.9.0
+  - pyyaml=6.0.1
+  - tqdm=4.66.2
+  - matplotlib=3.8.2
+  - seaborn=0.13.2
+  - statsmodels=0.14.1
+  - jupyterlab=4.1.2
+  - pip
+  - pip:
+      - timm==1.0.3
+      - einops==0.7.0
+      - pydantic==2.6.4
+      - tensorboard==2.15.2
+      - mlflow==2.9.2
+      - albumentations==1.3.1
+      - arviz==0.17.1
+      - detect-secrets==1.5.0
+
+# CPU-only installs: replace `pytorch-cuda=12.1` with `cpuonly` and comment out the
+# `nvidia` channel. GPU is required for training but not for evaluation.

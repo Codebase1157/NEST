@@ -1,0 +1,46 @@
+{
+  "schema": "nest-checkpoint-descriptor-1.0",
+  "run_id": "ima_main_nest1_seed2024",
+  "model_variant": "NEST-1",
+  "seed": 2024,
+  "dataset": "ima_plus_plus",
+  "artefacts": [
+    {
+      "kind": "best",
+      "filename": "nest1_ima_seed2024_best.pt",
+      "sha256": "55144969b68c77d36139905690bef5d4c294f9bdb7151a1ce7e833e1d8f0b092",
+      "size_bytes": 237419584,
+      "release_asset_url": "https://github.com/<org>/NEST/releases/download/v0.1.0-rc1/nest1_ima_seed2024_best.pt",
+      "selected_by": "val/personalised_dice",
+      "selection_value": 77.5238
+    }
+  ],
+  "environment": {
+    "python": "3.11.7",
+    "torch": "2.1.2",
+    "cuda": "12.1",
+    "cudnn": "8907",
+    "gpu": "NVIDIA A100-SXM4-80GB",
+    "git_commit": "2a58e1c0f54a7dbb7d2ef6e5f4b6c2a1e3d9b7f6",
+    "platform": "Linux-5.15.0-91-generic-x86_64",
+    "numpy": "1.26.4"
+  },
+  "resolved_config_path": "configs/experiments/ima_main.yaml",
+  "split_manifest_sha256": "64dcbbf359457cdd38b65ad5c8f56067e525a83bd5fbc4f934b1a6ed28921282",
+  "dataset_protocol": "IMA++ v2024.1 (Abhishek et al., ISIC workshop 2024, ref [13])",
+  "test_metrics": {
+    "test_personalised_dice": 77.08,
+    "test_consensus_dice": 85.76,
+    "test_ged": 0.247,
+    "test_nvr": 0.0,
+    "test_border_band_ece": 0.082,
+    "test_hm_iou": 71.62,
+    "lidc_ged": 0.238,
+    "lidc_hm_iou": 72.41
+  },
+  "validation_curve_summary": {
+    "last_epoch_personalised_dice": 77.5238,
+    "last_epoch_consensus_dice": 86.0462,
+    "last_epoch_ged": 0.2325
+  }
+}
