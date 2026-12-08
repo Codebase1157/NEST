@@ -6,7 +6,7 @@
 [![Python 3.10+](https://img.shields.io/badge/python-3.10+-blue.svg)](https://www.python.org/downloads/)
 [![PyTorch 2.1](https://img.shields.io/badge/pytorch-2.1-ee4c2c.svg)](https://pytorch.org/)
 [![License](https://img.shields.io/badge/license-see_LICENSE-informational.svg)](LICENSE)
-[![Paper](https://img.shields.io/badge/(docs/method/method_overview.md)
+
 [![Reproducibility](https://img.shields.io/badge/reproducibility-5_seeds-brightgreen.svg)](docs/experiments/experiment_protocol.md)
 
 </div>
