@@ -1,0 +1,4 @@
+Group,Images,Mean S,Mean A,Share of ambiguity
+Benign,384,0.027±0.004,0.042±0.006,0.609±0.018
+Malignant,95,0.031±0.005,0.084±0.011,0.731±0.024
+Difference (BH-corrected q),n/a,q = 0.21,q < 0.001,q < 0.001

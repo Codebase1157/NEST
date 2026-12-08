@@ -1,0 +1,34 @@
+# configs/experiments/ima_main.yaml — Table IV: main IMA++ multi-rater test
+run_id: ima_main
+paper_mapping:
+  tables: [IV]
+  figures: [4, 5, 6, 7]
+
+defaults:
+  - ../training/default.yaml
+  - ../training/losses.yaml
+  - ../data/ima_plus_plus.yaml
+  - ../evaluation/metrics.yaml
+
+model_config_search_order:
+  - ../model/nest2.yaml      # default; override on CLI with --model nest1 to use NEST-1
+
+data:
+  dataset: ima_plus_plus
+  split_manifest: splits/ima_plus_plus/manifest.json
+
+seeds: [17, 42, 97, 131, 2024]
+
+train:
+  epochs: 100
+  batch_size: 16
+
+eval:
+  on_splits: [val, test]
+  save_per_image_predictions: true
+  per_image_output_dir: outputs/${run_id}/predictions
+  metrics:
+    multi_annotator: [ged, hm_iou, personalised_dice, nvr]
+    calibration:     [border_band_ece_20px, brier]
+    segmentation:    [dice, iou, hd95]
+    structural:      [nvr_real_masks_reference]

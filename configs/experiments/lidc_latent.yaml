@@ -1,0 +1,28 @@
+# configs/experiments/lidc_latent.yaml — LIDC-IDRI, latent-style EM.
+run_id: lidc_latent_em
+paper_mapping:
+  tables: [IV_lidc_columns]
+
+defaults:
+  - ../training/default.yaml
+  - ../training/losses.yaml
+  - ../data/lidc_idri.yaml
+  - ../evaluation/metrics.yaml
+
+model_config: ../model/nest2.yaml
+
+annotator_mode: latent_style_em      # Section IV-E / Section V-E
+latent_style:
+  num_styles_grid: [2, 3, 4, 5, 6]
+  selection_criterion: val_ged
+  log_space_responsibilities: true
+  running_average_mixture_weights: true
+
+seeds: [17, 42, 97, 131, 2024]
+
+eval:
+  on_splits: [val, test]
+  per_crop_level: true
+  save_per_image_predictions: true
+  metrics:
+    multi_annotator: [ged, hm_iou]

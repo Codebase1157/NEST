@@ -1,0 +1,80 @@
+# configs/evaluation/metrics.yaml
+# Metric definitions, aggregation conventions and statistical defaults.
+
+segmentation:
+  dice:
+    empty_mask_both_zero: 1.0       # define 0/0 as perfect agreement
+    averaging: micro
+  iou:
+    empty_mask_both_zero: 1.0
+    averaging: micro
+  hd95:
+    percentile: 95
+    distance: euclidean
+    empty_mask_both_zero: 0.0
+
+multi_annotator:
+  ged:
+    distance: 1_minus_iou
+    sample_estimator: unbiased_u_statistic
+  hm_iou:
+    matcher: hungarian
+    cost_matrix: 1_minus_iou
+  personalised_dice:
+    averaging:
+      inner: within_annotator
+      outer: across_annotators       # prolific raters do not dominate
+  nvr:
+    ordering: by_predicted_area
+    numerator: pixels_inside_smaller_outside_larger
+    denominator: symmetric_difference
+    reference_from_real_masks: true
+
+calibration:
+  border_band_ece:
+    band_width_pixels: 20            # pre-registered; see sensitivity sweep below
+    sensitivity_band_widths: [10, 15, 20, 25, 30]
+    num_bins: 15
+    reduction: weighted
+  brier:
+    reduction: mean_over_border_band
+
+uncertainty_decomposition:
+  semi_synthetic_auroc:
+    style_target: style_dominated_pixels_truth
+    ambiguity_target: ambiguity_dominated_pixels_truth
+  repeat_annotation:
+    reference_quantity_A: per_pixel_intra_rater_variance_border_band_20px
+    reference_quantity_b: signed_mean_border_distance_shift
+
+statistics:
+  paired_test: wilcoxon_signed_rank
+  unpaired_test: mann_whitney_u
+  effect_sizes:
+    paired: matched_pair_rank_biserial
+    unpaired: vargha_delaney_a12
+  confidence_intervals:
+    method: bca_bootstrap
+    resamples: 10000
+    resample_unit: image
+    seed: 20260101                  # frozen bootstrap seed
+  corrections:
+    family_1:                        # single-mask: ISIC 2017, ISIC 2018, PH2
+      methods: 18
+      datasets: 3
+      metrics: 3
+      total_tests: 162
+      procedure: holm
+    family_2:                        # multi-annotator: IMA++, LIDC-IDRI
+      methods: 15
+      metrics: 7
+      total_tests: 105
+      procedure: holm
+    diagnosis_subset:
+      procedure: benjamini_hochberg
+      q_level: 0.05
+  equivalence:
+    tost:
+      dice_margin: 0.5
+      alpha: 0.05
+      report: larger_of_two_one_sided_p

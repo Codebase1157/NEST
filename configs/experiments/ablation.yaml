@@ -1,0 +1,61 @@
+# configs/experiments/ablation.yaml
+# Table VII — ablations. ALL numbers in Table VII are on the validation splits,
+# intentionally distinct from the held-out test numbers of Table IV.
+run_id: ablation_study
+paper_mapping:
+  tables: [VII]
+  split: validation
+  warning: >
+    Table VII values are on the IMA++ validation split and the ISIC 2018
+    validation set. They are used for model selection and ablation reporting
+    and are intentionally distinct from the held-out test numbers quoted
+    elsewhere. See docs/experiments/experiment_protocol.md.
+
+defaults:
+  - ima_main.yaml
+
+eval:
+  on_splits: [val]           # validation only
+  save_per_image_predictions: true
+
+variants:
+  - name: "NEST-2, full"
+    overrides: {}
+  - name: "Top-3 routing per image, as in PAL"
+    overrides:
+      heads.attribute_evidence.pixel_routing: false
+      heads.attribute_evidence.image_level_topk: 3
+  - name: "Sampled prototypes, N = 15, as in PAL"
+    overrides:
+      heads.attribute_evidence.prototype_sampling: 15
+  - name: "No ambiguity field (u = 1)"
+    overrides:
+      heads.ambiguity_head.constant_one: true
+  - name: "NEST-1 (s = 1 for all annotators)"
+    model_config: ../model/nest1.yaml
+  - name: "No hierarchical prior"
+    overrides:
+      hierarchical_prior.weight: 0.0
+  - name: "No Dice term"
+    overrides:
+      loss_coefficients.lambda_D: 0.0
+  - name: "Unweighted likelihood (ω = 1)"
+    overrides:
+      boundary_weighting.alpha: 0.0
+  - name: "No total-variation term"
+    overrides:
+      loss_coefficients.gamma: 0.0
+  - name: "K = 4 attribute pairs"
+    overrides:
+      heads.attribute_evidence.num_attribute_pairs: 4
+  - name: "K = 12 attribute pairs"
+    overrides:
+      heads.attribute_evidence.num_attribute_pairs: 12
+  - name: "Unconstrained annotator heads in place of Eq. (2)"
+    overrides:
+      response_model.use_unconstrained_heads: true
+
+equivalence:
+  statistic: tost
+  dice_margin: 0.5
+  alpha: 0.05

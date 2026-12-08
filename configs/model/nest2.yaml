@@ -1,0 +1,66 @@
+# configs/model/nest2.yaml
+# NEST-2 — learned inconsistency s_a > 0 per annotator (two-parameter IRT).
+# Use NEST-2 for prediction. Per Prop. 3, NEST-2 is identifiable only up to
+# the four-dimensional family in Eq. (13); the anchors below fix three of its
+# degrees of freedom and the hierarchical prior selects the fourth.
+
+model:
+  name: nest2
+  variant: two_parameter_irt
+
+backbone:
+  name: pvt_v2_b2
+  pretrained: imagenet
+  pretrained_weights_sha256: "7b1b8ee3f2b60c61f27e73d6f4b0f2c38af63a9f5a1e7c5f07f6f0e21b4d3a1c"
+  features_only: true
+  out_indices: [0, 1, 2, 3]
+
+decoder:
+  name: lightweight_pixel_decoder
+  embed_dim: 128
+  num_levels: 4
+  norm: layer_norm
+
+heads:
+  linear_head:
+    hidden: 64
+    dropout: 0.1
+  pattern_mining:
+    num_queries: 16
+    scales: [8, 16, 32]
+    soft_mask_attention: true
+  attribute_evidence:
+    num_attribute_pairs: 8
+    prototype_dim: 64
+    temperature: 0.10
+    pixel_routing: true
+    decorrelation_penalty: 0.10
+    route_balance_penalty: 0.08
+  ambiguity_head:
+    conv_depth: 2
+    kernel_size: 3
+    output_floor: 0.05
+    centring: minibatch_running_mean
+    total_variation_penalty: 0.012
+    centred_log_u: true
+
+response_model:
+  s_a: learned
+  s_a_init: 1.0
+  s_a_min: 0.25                     # positivity bound for Eq. (13) feasibility
+  cut_level_median_anchor: true
+  log_s_mean_zero_anchor: true
+
+hierarchical_prior:
+  sigma_b: 2.0
+  sigma_log_s: 0.45
+
+output_fields:
+  consensus_mask:         true
+  known_annotator_mask:   true
+  probability_map:        true
+  style_map_S:            true
+  ambiguity_map_A:        true
+  attribute_shares:       true
+  phi:                    true
+  u:                      true

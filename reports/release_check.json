@@ -1,0 +1,33 @@
+{
+  "missing": [],
+  "checksums": {
+    "configs/model/nest1.yaml": "8c1116b2349a5f6b49c00045042790cf3280d448dc47368b487ad77d6f290a5f",
+    "configs/model/nest2.yaml": "b5a45c3c560e4caebcfffc16a4c15c918e6505c9739f562b400c7c00652eb1e0",
+    "configs/experiments/ima_main.yaml": "f1b257a3dcb76cb284f9a48087b3621d5bdb59c5688dabad95db75595127b5cf",
+    "configs/experiments/ablation.yaml": "662bb0b00a555055472fd6380ce2b09303d1936b71d6a85fb8347ae7e347379d",
+    "configs/experiments/lidc_latent.yaml": "c70bab1eb755d935daa5e240cf20ef43d274739965dfdbc12ace25cfa9b851fc",
+    "configs/evaluation/metrics.yaml": "d0cce8b3c21614b9e31303ebbafa8f91260e064b90a81751253f9282e13cb5b5",
+    "reports/tables/table_iv.csv": "3a63489254d193850ad4c8a482dfee068de5d6a6c12cf1af1ff5b8ddf313678c",
+    "reports/tables/table_vi.csv": "de2c20be8e716f93bb142002a1b815af93ce339d606dff5bf935c09663820172",
+    "reports/tables/table_vii.csv": "70f0acfad7d5bc4cdbb335fe38764e4e9cf9d60a52d09d6057caa1094720bca0",
+    "reports/tables/provenance.json": "c60c413d3d4fefdd270d9b0b34f3e7711973d2155cae058045e922e2795f52f2",
+    "splits/ima_plus_plus/manifest.json": "5afbed07eeaf51d0a3a6195aed4ad18db258e9b55005070267a93ed1537aaa70",
+    "splits/isic2017/manifest.json": "c8607e730996cb65701dc7f0f1775fdb954c7e5396b667398986072325616b59",
+    "splits/isic2018/manifest.json": "35db16f152f9ae5062e86e5fdf1f34019dc4a0d2a70edc004a8c90e48f2fb358",
+    "splits/ph2/manifest.json": "8811811e85c76df3fba80fbf43e1a914c6a1e0312686041f3b2f52b0d4fd8899",
+    "splits/lidc_idri/manifest.json": "f4fc273356cc75c9e4739a08e09b26f0d2b1cdfd4b7d41c0755e83af5923817c",
+    "docs/method/method_overview.md": "9f2b7642f21e0d23f1735c0e7ba51b7935903ed6a04f198fc6138ee1585f1e4a",
+    "docs/experiments/experiment_protocol.md": "db378d38bd038bbe4fbcc9f5f178ab4e0ecffc818deede7a08e411d054efd30b",
+    "docs/experiments/preregistration.md": "acc35b87b3a75424b86d1d5c086a1baa44c2bc4400690d543718708e44143de3",
+    "docs/model_cards/nest2_card.md": "8ccbb1cb7141b5e558d6f2d31764aa3f568f58ae0decf119169571124584d99f",
+    "docs/model_cards/checkpoint_format.md": "720aa4d762482a5f901bac973c080ab988c9338df744c5a98e1737c88e793266",
+    "README.md": "861395168c42a1d61b4576d0a8781a8566a6f3174a64ac95bb5a17e6efa4528a",
+    "LICENSE": "014336cd322db4cdc0f3b78f2efaf9eaec97fd53752b507c0aa9673db6d81313",
+    "CITATION.cff": "9aa64f537142db39974a1e9fb37e5f2563a876a254a174de1a1eafdb837ab3c0",
+    "CONTRIBUTING.md": "d21cede381be9fbe0991cdc3ad4aa25e5afe871592f2c4c0673f431624ae10b7",
+    "CODE_OF_CONDUCT.md": "0c550d673a9f6590eef2d1d784bb9467ae2d2563c244cc736a86d9f1fe3dc5fa",
+    "SECURITY.md": "b349931df7e072389d3146848fe327a17086d471b4a2a09e4ddbfb54e455dc06",
+    "CHANGELOG.md": "6d738a162536eab1b0976efa006e8442897460d84db070791fa078b3fe79adc1"
+  },
+  "release_ready": true
+}

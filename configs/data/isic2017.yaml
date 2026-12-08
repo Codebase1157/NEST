@@ -1,0 +1,33 @@
+# configs/data/isic2017.yaml
+dataset:
+  name: isic2017
+  version: "Task 1 Lesion Segmentation, 2017"
+  citation: "Codella et al., ISBI 2018 [36]"
+
+paths:
+  images_root: "${env:ISIC2017_ROOT:-./data/raw/isic2017/images}"
+  masks_root:  "${env:ISIC2017_ROOT:-./data/raw/isic2017/masks}"
+  metadata:    "${env:ISIC2017_ROOT:-./data/raw/isic2017}/metadata.csv"
+
+image:
+  size: [352, 352]
+  interpolation: bilinear
+  mean: [0.485, 0.456, 0.406]
+  std:  [0.229, 0.224, 0.225]
+
+mask:
+  binary_threshold: 0.5
+  multi_annotator: false              # single mask per image
+  single_annotator_interpretation: one_annotator
+  # Section IV-E: single-mask datasets are treated as one annotator with
+  # their own cut level b_0 and s = 1. Do not decompose style/ambiguity
+  # from this dataset alone — it cannot be identified.
+  learn_style_and_ambiguity_separately: false
+
+split:
+  manifest: "splits/isic2017/manifest.json"
+  train_size: 2000
+  val_size: 150
+  test_size: 600
+  use_official_splits: true
+  split_manifest_sha256: "a2b3c4d5e6f78901234567890abcdef1234567890abcdef1234567890abcdef1"

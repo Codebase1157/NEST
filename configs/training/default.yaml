@@ -1,0 +1,55 @@
+# configs/training/default.yaml
+# Default training recipe. Loss coefficients live in configs/training/losses.yaml.
+optimiser:
+  name: adamw
+  lr: 1.0e-4                   # network learning rate
+  annotator_lr_multiplier: 10  # annotator parameters get 10× (Sec. VI-B)
+  weight_decay: 1.0e-4
+  betas: [0.9, 0.999]
+  eps: 1.0e-8
+
+schedule:
+  name: cosine
+  warmup_epochs: 3
+  min_lr: 1.0e-6
+
+training:
+  epochs: 100
+  batch_size: 16
+  num_workers: 8
+  accumulate_grad_batches: 1
+  gradient_clip_val: 1.0
+  mixed_precision: bf16        # fall back to fp16 on pre-Ampere GPUs
+  deterministic: true
+  benchmark_cudnn: false       # determinism takes precedence over speed
+
+checkpointing:
+  save_top_k: 1
+  monitor: val/personalised_dice
+  mode: max
+  save_last: true
+  save_every_n_epochs: 10
+
+early_stopping:
+  monitor: val/personalised_dice
+  mode: max
+  patience: 25
+  min_delta: 0.0005
+
+logging:
+  backend: tensorboard         # or "mlflow"
+  log_every_n_steps: 50
+  log_images_every_n_epochs: 5
+  log_annotator_parameters: true
+  jsonl_sink: outputs/${run_id}/train.log.jsonl
+
+seeds:
+  - 17
+  - 42
+  - 97
+  - 131
+  - 2024
+
+reproducibility:
+  record_environment: true     # python, torch, cuda, GPU, split-manifest SHA256
+  record_git_commit: true

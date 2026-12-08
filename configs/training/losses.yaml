@@ -1,0 +1,35 @@
+# configs/training/losses.yaml
+# Loss coefficients. The values below are the validation-selected ones that
+# produced the "NEST-2, full" row of Table VII; they are released alongside
+# the checkpoint hashes in docs/model_cards/.
+loss_coefficients:
+  lambda_D: 1.00    # soft Dice weight
+  lambda_c: 0.10    # attribute-prototype decorrelation (λ_c in Eq. 9)
+  lambda_r: 0.08    # routing balance    (λ_r)
+  lambda_l: 0.12    # coarse linear head (λ_l)
+  gamma:    0.012   # total variation on log u (γ)
+
+boundary_weighting:
+  # ω(i) = 1 + α · exp(−d(i)/τ_b)
+  alpha: 3.0
+  tau_b: 10.0        # pixels, at 352×352 training resolution
+  distance_metric: euclidean
+  compute_on_mask_union: true   # distance to nearest border across all available masks
+
+hierarchical_prior:
+  sigma_b: 2.0
+  sigma_log_s: 0.45
+  weight: 1.0        # scalar multiplier on −log p(Θ)
+
+attribute_evidence:
+  temperature: 0.10  # τ, Eq. (9)
+
+total_variation:
+  on: log_u
+  type: anisotropic
+  epsilon: 1.0e-6
+
+linear_head_objective:
+  weighted_ce_weight: 1.0
+  iou_weight: 1.0
+  target: pixel_majority_vote

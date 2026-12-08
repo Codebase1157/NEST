@@ -1,0 +1,13 @@
+Variant,IMA++ consensus Dice ↑,IMA++ GED ↓,IMA++ Dice/ann. ↑,IMA++ NVR ↓,ISIC 2018 Dice ↑
+"NEST-2, full",86.17±0.23,0.218±0.008,78.42±0.27,0,90.51±0.16
+"Top-3 routing per image, as in PAL",84.72±0.26,0.249±0.010,76.59±0.33,0,89.92±0.21
+"Sampled prototypes, N = 15, as in PAL",85.51±0.24,0.234±0.009,77.30±0.30,0,90.27±0.18
+No ambiguity field (u = 1),85.44±0.25,0.271±0.012,76.17±0.34,0,90.16±0.19
+NEST-1 (s = 1 for all annotators),86.06±0.22,0.233±0.008,77.54±0.28,0,90.45±0.17
+No hierarchical prior,85.93±0.23,0.239±0.009,76.93±0.31,0,90.42±0.17
+No Dice term,85.49±0.25,0.253±0.011,76.30±0.33,0,90.11±0.20
+Unweighted likelihood (ω = 1),85.62±0.24,0.228±0.009,77.09±0.30,0,90.28±0.18
+No total-variation term,85.98±0.23,0.244±0.010,76.98±0.32,0,90.37±0.18
+K = 4 attribute pairs,85.76±0.25,0.258±0.011,76.67±0.33,0,90.31±0.19
+K = 12 attribute pairs,86.02±0.22,0.230±0.009,77.67±0.29,0,90.42±0.17
+Unconstrained annotator heads in place of Eq. (2),84.98±0.27,0.291±0.013,75.38±0.36,0.143±0.012,89.97±0.22

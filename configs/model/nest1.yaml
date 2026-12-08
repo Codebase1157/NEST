@@ -1,0 +1,62 @@
+# configs/model/nest1.yaml
+# NEST-1 — fixed inconsistency s_a = 1 for every annotator (one-parameter IRT).
+# Use NEST-1 whenever annotator parameters are reported or compared across
+# annotators (Prop. 3 identifies b_a only in NEST-1).
+
+model:
+  name: nest1
+  variant: one_parameter_irt
+
+backbone:
+  name: pvt_v2_b2
+  pretrained: imagenet
+  pretrained_weights_sha256: "7b1b8ee3f2b60c61f27e73d6f4b0f2c38af63a9f5a1e7c5f07f6f0e21b4d3a1c"
+  features_only: true
+  out_indices: [0, 1, 2, 3]
+
+decoder:
+  name: lightweight_pixel_decoder
+  embed_dim: 128
+  num_levels: 4
+  norm: layer_norm
+
+heads:
+  linear_head:
+    hidden: 64
+    dropout: 0.1
+  pattern_mining:
+    num_queries: 16
+    scales: [8, 16, 32]
+    soft_mask_attention: true
+  attribute_evidence:
+    num_attribute_pairs: 8          # K in the manuscript
+    prototype_dim: 64
+    temperature: 0.10               # τ in Eq. (9)
+    pixel_routing: true             # pixel-wise softmax router
+    decorrelation_penalty: 0.10     # λ_c
+    route_balance_penalty: 0.08     # λ_r
+  ambiguity_head:
+    conv_depth: 2
+    kernel_size: 3
+    output_floor: 0.05
+    centring: minibatch_running_mean
+    total_variation_penalty: 0.012  # γ
+    centred_log_u: true
+
+response_model:
+  s_a: 1.0                          # fixed by construction in NEST-1
+  cut_level_median_anchor: true     # b_a centred so median(b) = 0
+
+hierarchical_prior:
+  sigma_b: 2.0
+  sigma_log_s: 0.45                 # unused in NEST-1 but kept for config parity
+
+output_fields:
+  consensus_mask:         true
+  known_annotator_mask:   true
+  probability_map:        true
+  style_map_S:            true
+  ambiguity_map_A:        true
+  attribute_shares:       true
+  phi:                    true
+  u:                      true

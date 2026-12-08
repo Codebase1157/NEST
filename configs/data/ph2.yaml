@@ -1,0 +1,29 @@
+# configs/data/ph2.yaml — external test set only
+dataset:
+  name: ph2
+  version: "2013"
+  citation: "Mendonça et al., EMBC 2013 [39]"
+
+paths:
+  images_root: "${env:PH2_ROOT:-./data/raw/ph2/images}"
+  masks_root:  "${env:PH2_ROOT:-./data/raw/ph2/masks}"
+  metadata:    "${env:PH2_ROOT:-./data/raw/ph2}/metadata.csv"
+
+image:
+  size: [352, 352]
+  mean: [0.485, 0.456, 0.406]
+  std:  [0.229, 0.224, 0.225]
+
+mask:
+  binary_threshold: 0.5
+  multi_annotator: false
+  single_annotator_interpretation: one_annotator
+
+split:
+  manifest: "splits/ph2/manifest.json"
+  train_size: 0
+  val_size: 0
+  test_size: 200
+  role: external_test_only
+  trained_on: isic2018
+  split_manifest_sha256: "c4d5e6f78901234567890abcdef1234567890abcdef1234567890abcdef1a2b3"

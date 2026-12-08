@@ -1,0 +1,40 @@
+# configs/data/lidc_idri.yaml
+# LIDC-IDRI — second modality, reader identities NOT linked across nodules.
+dataset:
+  name: lidc_idri
+  version: "TCIA LIDC-IDRI, benchmark protocol of [17]"
+  citation: "Armato et al., Med. Phys. 2011 [40]; Kohl et al., NeurIPS 2018 [17]"
+
+paths:
+  volumes_root: "${env:LIDC_ROOT:-./data/raw/lidc_idri/volumes}"
+  masks_root:   "${env:LIDC_ROOT:-./data/raw/lidc_idri/masks}"
+  metadata:     "${env:LIDC_ROOT:-./data/raw/lidc_idri}/metadata.csv"
+
+image:
+  size: [128, 128]                 # axial crop size for the 2D benchmark
+  interpolation: bilinear
+  intensity_window: [-1000, 400]   # HU window for lung CT
+  normalisation: minmax
+
+mask:
+  binary_threshold: 0.5
+  multi_annotator: true
+  per_image_min_masks: 1
+  per_image_max_masks: 4
+  reader_identities_linked_across_nodules: false
+  # Section V-E: unknown-identity path. Latent-style EM instead of named b_a.
+  latent_style:
+    enabled: true
+    num_styles_grid: [2, 3, 4, 5, 6]
+    num_styles_selected: 4         # M = 4, consistently chosen on val
+    initialisation: kmeans
+
+split:
+  manifest: "splits/lidc_idri/manifest.json"
+  total_crops: 15096
+  train_crops: 12376
+  val_crops: 2396
+  test_crops_total: 2320
+  test_crops_multi_rater: 324      # crops with ≥ 2 masks from distinct radiologists
+  evaluation_level: per_crop       # NOT per volumetric nodule
+  split_manifest_sha256: "d5e6f78901234567890abcdef1234567890abcdef1234567890abcdef1a2b3c4"

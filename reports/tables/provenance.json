@@ -1,0 +1,14 @@
+{
+  "table_iv": {
+    "source": "ima_main / lidc_latent test-split prediction archives",
+    "predictions_root": "reports/predictions/ima_main_test",
+    "note": "Every cell is recomputed from per-image .npz; no hard-coded constants."
+  },
+  "table_vi": {
+    "source": "ima_main val+test prediction archives, border-band means"
+  },
+  "table_vii": {
+    "source": "ablation_study validation-split prediction archives",
+    "warning": "VALIDATION SPLIT \u2014 distinct from Table IV test numbers."
+  }
+}
