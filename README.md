@@ -343,18 +343,6 @@ Every field is exported to disk as a named array in a `.npz` file by `nest/infer
 
 ---
 
-## Citation
-
-```bibtex
-@article{nest2026,
-  title   = {NEST: Nested Evidence–Threshold Learning for Disentangling
-             Annotator Style from Lesion Ambiguity in Skin Lesion Segmentation},
-  author  = {Authors, Hidden for Review},
-  journal = {IEEE Transactions on Medical Imaging},
-  year    = {2026},
-  note    = {Under review}
-}
-```
 
 Please also cite the datasets you use. BibTeX for all five is in [`docs/data/dataset_bibliography.bib`](docs/data/dataset_bibliography.bib).
 
